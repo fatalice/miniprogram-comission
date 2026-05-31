@@ -1,0 +1,70 @@
+@import '/variable.less';
+
+.detail-page {
+  min-height: 100vh;
+  padding-bottom: 160rpx;
+  background: @bg-color;
+}
+
+.detail-image-wrap {
+  width: 100%;
+  background: @bg-color-white;
+}
+
+.detail-image {
+  width: 100%;
+  height: 750rpx;
+}
+
+.detail-content {
+  margin-top: 16rpx;
+  padding: 32rpx;
+  background: @bg-color-white;
+}
+
+.detail-desc {
+  font-size: @font-size-default;
+  font-weight: 600;
+  color: @gy1;
+  line-height: 1.4;
+}
+
+.detail-tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.detail-section {
+  margin-top: 40rpx;
+}
+
+.detail-section-title {
+  font-size: @font-size-default;
+  font-weight: 600;
+  color: @gy1;
+  margin-bottom: 16rpx;
+}
+
+.detail-section-text {
+  font-size: @font-size-small;
+  color: @gy2;
+  line-height: 1.6;
+}
+
+.detail-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 16rpx;
+  padding: 16rpx 32rpx env(safe-area-inset-bottom);
+  background: @bg-color-white;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.04);
+
+  .t-button {
+    flex: 1;
+  }
+}

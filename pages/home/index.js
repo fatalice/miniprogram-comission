@@ -8,6 +8,7 @@ Page({
   data: {
     enable: false,
     swiperList: [],
+    swiperCurrent: 0,
     cardInfo: [],
     // 发布
     motto: 'Hello World',
@@ -20,8 +21,8 @@ Page({
   // 生命周期
   async onReady() {
     const [cardRes, swiperRes] = await Promise.all([
-      request('/home/cards').then((res) => res.data),
-      request('/home/swipers').then((res) => res.data),
+      request('/home/cards'),
+      request('/home/swipers'),
     ]);
 
     this.setData({
@@ -55,14 +56,16 @@ Page({
       enable: true,
     });
     const [cardRes, swiperRes] = await Promise.all([
-      request('/home/cards').then((res) => res.data),
-      request('/home/swipers').then((res) => res.data),
+      request('/home/cards'),
+      request('/home/swipers'),
     ]);
 
     setTimeout(() => {
       this.setData({
         enable: false,
         cardInfo: cardRes.data,
+        photographerCardInfo: [...cardRes.data].reverse(),
+        focusCardInfo: cardRes.data.slice(0, 3),
         swiperList: swiperRes.data,
       });
     }, 1500);
@@ -78,6 +81,47 @@ Page({
   goRelease() {
     wx.navigateTo({
       url: '/pages/release/index',
+    });
+  },
+
+  onCardTap(e) {
+    const item = e.currentTarget.dataset.item || {};
+    console.log('[home] onCardTap', item.desc);
+    wx.navigateTo({
+      url: '/pages/detail/index',
+      success: (res) => {
+        res.eventChannel.emit('detailData', {
+          url: item.url,
+          desc: item.desc,
+          tags: item.tags,
+        });
+      },
+      fail: (err) => {
+        console.error('[home] navigateTo fail', err);
+        wx.showToast({ title: err.errMsg || '跳转失败', icon: 'none' });
+      },
+    });
+  },
+
+  onSwiperChange(e) {
+    this.setData({ swiperCurrent: e.detail.current });
+  },
+
+  onSwiperTap() {
+    const url = this.data.swiperList[this.data.swiperCurrent];
+    if (!url) return;
+    wx.navigateTo({
+      url: '/pages/detail/index',
+      success: (res) => {
+        res.eventChannel.emit('detailData', {
+          url,
+          desc: '精选作品',
+          tags: [{ text: '推荐', theme: 'primary' }],
+        });
+      },
+      fail: (err) => {
+        wx.showToast({ title: err.errMsg || '跳转失败', icon: 'none' });
+      },
     });
   },
 });

@@ -1,0 +1,91 @@
+<view class="cart">
+  <nav title-text="购物车" />
+
+  <block wx:if="{{cartList.length > 0}}">
+    <view class="cart-list">
+      <view
+        class="cart-item"
+        wx:for="{{cartList}}"
+        wx:key="id"
+      >
+        <t-checkbox
+          checked="{{item.selected}}"
+          data-id="{{item.id}}"
+          bind:change="onItemSelect"
+        />
+        <t-image t-class="cart-item__cover" src="{{item.cover}}" mode="aspectFill" />
+        <view class="cart-item__info">
+          <view class="cart-item__title">{{item.title}}</view>
+          <view class="cart-item__spec">{{item.spec}}</view>
+          <view class="cart-item__bottom">
+            <view class="cart-item__price">¥{{item.price}}</view>
+            <t-stepper
+              value="{{item.count}}"
+              min="{{1}}"
+              max="{{99}}"
+              data-id="{{item.id}}"
+              bind:change="onCountChange"
+            />
+          </view>
+        </view>
+        <view class="cart-item__remove" data-id="{{item.id}}" bindtap="onRemove">
+          <t-icon name="delete" size="40rpx" color="#999" />
+        </view>
+      </view>
+    </view>
+
+    <view class="cart-bar">
+      <view class="cart-bar__left" bindtap="onSelectAll">
+        <t-checkbox checked="{{selectedAll}}" />
+        <text class="cart-bar__all">全选</text>
+      </view>
+      <view class="cart-bar__total">
+        <text>合计:</text>
+        <text class="cart-bar__price">¥{{totalPrice}}</text>
+      </view>
+      <t-button
+        theme="primary"
+        size="medium"
+        shape="round"
+        bindtap="onCheckout"
+      >结算({{selectedCount}})</t-button>
+    </view>
+  </block>
+
+  <view class="cart-empty" wx:else>
+    <t-icon name="cart" size="160rpx" color="#ddd" />
+    <view class="cart-empty__title">购物车空空如也</view>
+    <view class="cart-empty__desc">去逛逛喜欢的服务吧</view>
+    <t-button theme="primary" shape="round" size="medium" bindtap="onCheckout">去发现</t-button>
+  </view>
+
+  <view class="cart-recommend" wx:if="{{recommendList.length > 0}}">
+    <view class="cart-recommend__header">
+      <view class="cart-recommend__line"></view>
+      <text class="cart-recommend__title">猜你喜欢</text>
+      <view class="cart-recommend__line"></view>
+    </view>
+    <view class="cart-recommend__grid">
+      <view
+        class="cart-recommend__item"
+        wx:for="{{recommendList}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onRecommendTap"
+      >
+        <t-image
+          t-class="cart-recommend__cover"
+          src="{{item.cover}}"
+          mode="aspectFill"
+        />
+        <view class="cart-recommend__info">
+          <view class="cart-recommend__name">{{item.title}}</view>
+          <view class="cart-recommend__bottom">
+            <view class="cart-recommend__price">¥{{item.price}}</view>
+            <view class="cart-recommend__sales">已售 {{item.sales}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

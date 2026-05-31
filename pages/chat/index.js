@@ -5,7 +5,7 @@ const { socket } = app.globalData; // 获取已连接的socketTask
 Page({
   /** 页面的初始数据 */
   data: {
-    myAvatar: '/static/chat/avatar.png', // 自己的头像
+    myAvatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=400&q=80', // 自己的头像
     userId: null, // 对方userId
     avatar: '', // 对方头像
     name: '', // 对方昵称

@@ -52,7 +52,7 @@
     "disableSWC": true
   },
   "compileType": "miniprogram",
-  "libVersion": "3.7.8",
+  "libVersion": "3.7.12",
   "appid": "wx2968ecf1399a7339",
   "projectname": "miniprogram-starter",
   "condition": {

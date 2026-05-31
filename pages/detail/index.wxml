@@ -1,0 +1,30 @@
+<t-navbar title="详情" left-arrow />
+<view class="detail-page">
+  <view class="detail-image-wrap">
+    <t-image t-class="detail-image" src="{{url}}" mode="aspectFill" />
+  </view>
+  <view class="detail-content">
+    <view class="detail-desc">{{desc}}</view>
+    <view class="detail-tag-group">
+      <t-tag
+        wx:for="{{tags}}"
+        wx:key="index"
+        size="medium"
+        variant="light"
+        theme="{{item.theme}}"
+      >
+        {{item.text}}
+      </t-tag>
+    </view>
+    <view class="detail-section">
+      <view class="detail-section-title">作品介绍</view>
+      <view class="detail-section-text">
+        这是「{{desc}}」的作品详情。可以在这里展示更详细的图片描述、规格、价格、作者介绍等信息。
+      </view>
+    </view>
+  </view>
+</view>
+<view class="detail-footer">
+  <t-button theme="light" size="large" bindtap="onContact">联系作者</t-button>
+  <t-button theme="primary" size="large" bindtap="onCommission">立即委托</t-button>
+</view>

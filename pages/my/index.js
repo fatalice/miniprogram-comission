@@ -1,5 +1,12 @@
 import request from '~/api/request';
 import useToastBehavior from '~/behaviors/useToast';
+import {
+  ensureUserId,
+  getPersonalInfo,
+  isLoggedIn,
+  loginByAvatarNickname,
+  logout,
+} from '~/api/profile';
 
 Page({
   behaviors: [useToastBehavior],
@@ -8,31 +15,15 @@ Page({
     isLoad: false,
     service: [],
     personalInfo: {},
+    loginVisible: false,
+    pendingAvatar: '',
+    pendingNickname: '',
+    submitting: false,
     gridList: [
-      {
-        name: '全部发布',
-        icon: 'root-list',
-        type: 'all',
-        url: '',
-      },
-      {
-        name: '审核中',
-        icon: 'search',
-        type: 'progress',
-        url: '',
-      },
-      {
-        name: '已发布',
-        icon: 'upload',
-        type: 'published',
-        url: '',
-      },
-      {
-        name: '草稿箱',
-        icon: 'file-copy',
-        type: 'draft',
-        url: '',
-      },
+      { name: '全部发布', icon: 'root-list', type: 'all', url: '' },
+      { name: '审核中', icon: 'search', type: 'progress', url: '' },
+      { name: '已发布', icon: 'upload', type: 'published', url: '' },
+      { name: '草稿箱', icon: 'file-copy', type: 'draft', url: '' },
     ],
 
     settingList: [
@@ -46,33 +37,91 @@ Page({
   },
 
   async onShow() {
-    const Token = wx.getStorageSync('access_token');
-    const personalInfo = await this.getPersonalInfo();
-
-    if (Token) {
-      this.setData({
-        isLoad: true,
-        personalInfo,
-      });
+    if (isLoggedIn()) {
+      const personalInfo = await this.fetchPersonalInfo();
+      this.setData({ isLoad: true, personalInfo });
+    } else {
+      this.setData({ isLoad: false, personalInfo: {} });
     }
   },
 
   getServiceList() {
     request('/api/getServiceList').then((res) => {
-      const { service } = res.data.data;
+      const { service } = res.data && res.data.data ? res.data : { service: [] };
       this.setData({ service });
+    }).catch(() => {});
+  },
+
+  async fetchPersonalInfo() {
+    try {
+      const res = await getPersonalInfo();
+      return (res && res.data) || {};
+    } catch {
+      return {};
+    }
+  },
+
+  onLogin() {
+    ensureUserId();
+    this.setData({
+      loginVisible: true,
+      pendingAvatar: '',
+      pendingNickname: '',
     });
   },
 
-  async getPersonalInfo() {
-    const info = await request('/api/genPersonalInfo').then((res) => res.data.data);
-    return info;
+  onLoginPopupClose() {
+    this.setData({ loginVisible: false });
   },
 
-  onLogin(e) {
-    wx.navigateTo({
-      url: '/pages/login/login',
-    });
+  onChooseAvatar(e) {
+    const { avatarUrl } = e.detail;
+    this.setData({ pendingAvatar: avatarUrl });
+  },
+
+  onNicknameInput(e) {
+    this.setData({ pendingNickname: e.detail.value });
+  },
+
+  async onConfirmLogin() {
+    const { pendingAvatar, pendingNickname, submitting } = this.data;
+    if (submitting) return;
+    if (!pendingAvatar) {
+      wx.showToast({ title: '请选择头像', icon: 'none' });
+      return;
+    }
+    if (!pendingNickname || !pendingNickname.trim()) {
+      wx.showToast({ title: '请填写昵称', icon: 'none' });
+      return;
+    }
+
+    this.setData({ submitting: true });
+    wx.showLoading({ title: '登录中...', mask: true });
+    try {
+      const info = await loginByAvatarNickname({
+        avatarTempFilePath: pendingAvatar,
+        nickname: pendingNickname.trim(),
+      });
+      wx.hideLoading();
+      this.setData({
+        loginVisible: false,
+        isLoad: true,
+        personalInfo: info,
+      });
+      wx.showToast({ title: '登录成功', icon: 'success' });
+    } catch (err) {
+      wx.hideLoading();
+      console.error('login failed', err);
+      wx.showToast({ title: (err && err.message) || '登录失败', icon: 'none' });
+    } finally {
+      this.setData({ submitting: false });
+    }
+  },
+
+  onLogout() {
+    logout();
+    this.setData({ isLoad: false, personalInfo: {} });
+    wx.showToast({ title: '已退出', icon: 'success' });
   },
 
   onNavigateTo() {

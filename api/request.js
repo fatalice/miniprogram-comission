@@ -21,11 +21,19 @@ function request(url, method = 'GET', data = {}) {
       header,
       success(res) {
         setTimeout(() => {
-          // HTTP状态码为200才视为成功
-          if (res.code === 200) {
-            resolve(res);
+          // mock 模式下,mock.js 直接返回业务体 { code, data, ... };真实请求 res 是 { statusCode, data, header }
+          const isMockShape = config.isMock && res && typeof res.code !== 'undefined';
+          const httpOk = res && res.statusCode >= 200 && res.statusCode < 300;
+          if (isMockShape) {
+            res.code === 200 ? resolve(res) : reject(res);
+          } else if (httpOk) {
+            const body = res.data;
+            if (body && typeof body === 'object' && typeof body.code !== 'undefined' && body.code !== 200) {
+              reject(body);
+            } else {
+              resolve(body);
+            }
           } else {
-            // wx.request的特性，只要有响应就会走success回调，所以在这里判断状态，非200的均视为请求失败
             reject(res);
           }
         }, delay);

@@ -1,7 +1,7 @@
 <t-toast id="t-toast" />
 
 <view class="my">
-  <image class="nav-bg" src="/static/bg_navbar.png" />
+  <image class="nav-bg" src="https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1080&q=80" />
   <nav title-text="我的" />
   <view class="my-info">
     <t-cell-group>
@@ -10,15 +10,16 @@
         <view class="my-info__person" slot="description">
           <view class="name">{{personalInfo.name}}</view>
           <view class="tags">
-            <t-tag class="tag" variant="light" icon="discount">{{personalInfo.star}}</t-tag>
-            <t-tag class="tag" variant="light" icon="location">{{personalInfo.city}}</t-tag>
+            <t-tag wx:if="{{personalInfo.star}}" class="tag" variant="light" icon="discount">{{personalInfo.star}}</t-tag>
+            <t-tag wx:if="{{personalInfo.city}}" class="tag" variant="light" icon="location">{{personalInfo.city}}</t-tag>
           </view>
         </view>
         <t-icon slot="right-icon" name="edit" size="40rpx" color="#000000e6" bindtap="onNavigateTo" />
       </t-cell>
       <t-cell
         wx:if="{{!isLoad}}"
-        title="请先登录/注册"
+        title="点击登录"
+        description="选择头像、填写昵称即可"
         bordered="{{false}}"
         t-class-title="cell-class-title"
         t-class-center="cell-class-center"
@@ -71,5 +72,55 @@
       data-data="{{item}}"
       bindclick="onEleClick"
     />
+    <t-cell
+      wx:if="{{isLoad}}"
+      title="退出登录"
+      leftIcon="logout"
+      hover
+      bindtap="onLogout"
+    />
   </t-cell-group>
 </view>
+
+<t-popup visible="{{loginVisible}}" placement="bottom" bind:visible-change="onLoginPopupClose">
+  <view class="login-popup">
+    <view class="login-popup__title">设置头像和昵称</view>
+    <view class="login-popup__avatar-row">
+      <button
+        class="login-popup__avatar-btn"
+        open-type="chooseAvatar"
+        bind:chooseavatar="onChooseAvatar"
+      >
+        <t-avatar
+          wx:if="{{pendingAvatar}}"
+          image="{{pendingAvatar}}"
+          size="160rpx"
+        />
+        <t-avatar
+          wx:else
+          icon="user"
+          size="160rpx"
+        />
+        <view class="login-popup__avatar-tip">点击选择头像</view>
+      </button>
+    </view>
+    <view class="login-popup__nick-row">
+      <view class="login-popup__nick-label">昵称</view>
+      <input
+        class="login-popup__nick-input"
+        type="nickname"
+        placeholder="请输入昵称"
+        value="{{pendingNickname}}"
+        bindinput="onNicknameInput"
+        bindblur="onNicknameInput"
+        bindchange="onNicknameInput"
+      />
+    </view>
+    <view class="login-popup__actions">
+      <t-button theme="default" size="large" bindtap="onLoginPopupClose">取消</t-button>
+      <t-button theme="primary" size="large" bindtap="onConfirmLogin" loading="{{submitting}}">
+        确定
+      </t-button>
+    </view>
+  </view>
+</t-popup>

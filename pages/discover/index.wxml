@@ -1,0 +1,119 @@
+<view class="discover">
+  <nav title-text="发现" />
+
+  <view class="discover__body">
+    <t-tabs value="{{activeTab}}" bind:change="onTabsChange">
+      <t-tab-panel label="推荐" value="recommend">
+        <view class="discover-banner" bindtap="onBannerCurrentTap">
+          <t-swiper
+            list="{{bannerImages}}"
+            autoplay
+            duration="500"
+            interval="3500"
+            navigation="{{ { type: 'dots-bar' } }}"
+            height="320rpx"
+            bind:change="onBannerChange"
+          />
+          <view class="discover-banner__caption">
+            {{bannerList[bannerCurrent].title}}
+          </view>
+        </view>
+
+        <view class="discover-section">
+          <view class="discover-section__title">分类快入</view>
+          <view class="discover-cats">
+            <view
+              class="discover-cats__item"
+              wx:for="{{categories}}"
+              wx:key="key"
+              data-key="{{item.key}}"
+              bindtap="onCategoryTap"
+            >
+              <view class="discover-cats__icon">
+                <t-icon name="{{item.icon}}" size="44rpx" color="#fff" />
+              </view>
+              <view class="discover-cats__label">{{item.label}}</view>
+            </view>
+          </view>
+        </view>
+
+        <view class="discover-section">
+          <view class="discover-section__title">热门作品</view>
+          <view class="discover-waterfall">
+            <view class="discover-waterfall__col">
+              <view
+                class="discover-card"
+                wx:for="{{leftCol}}"
+                wx:key="id"
+                data-id="{{item.id}}"
+                bindtap="onFeedTap"
+              >
+                <t-image
+                  t-class="discover-card__cover"
+                  style="height: {{item.coverHeight}}rpx"
+                  src="{{item.cover}}"
+                  mode="aspectFill"
+                />
+                <view class="discover-card__info">
+                  <view class="discover-card__title">{{item.title}}</view>
+                  <view class="discover-card__meta">
+                    <text class="discover-card__author">{{item.author}}</text>
+                    <view class="discover-card__likes">
+                      <t-icon name="heart" size="26rpx" color="#999" />
+                      <text>{{item.likes}}</text>
+                    </view>
+                  </view>
+                </view>
+              </view>
+            </view>
+            <view class="discover-waterfall__col">
+              <view
+                class="discover-card"
+                wx:for="{{rightCol}}"
+                wx:key="id"
+                data-id="{{item.id}}"
+                bindtap="onFeedTap"
+              >
+                <t-image
+                  t-class="discover-card__cover"
+                  style="height: {{item.coverHeight}}rpx"
+                  src="{{item.cover}}"
+                  mode="aspectFill"
+                />
+                <view class="discover-card__info">
+                  <view class="discover-card__title">{{item.title}}</view>
+                  <view class="discover-card__meta">
+                    <text class="discover-card__author">{{item.author}}</text>
+                    <view class="discover-card__likes">
+                      <t-icon name="heart" size="26rpx" color="#999" />
+                      <text>{{item.likes}}</text>
+                    </view>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <view class="discover-loadmore">
+            <t-loading wx:if="{{loadingMore}}" text="加载中..." size="32rpx" />
+            <text wx:elif="{{!hasMore}}" class="discover-loadmore__end">— 没有更多了 —</text>
+          </view>
+        </view>
+      </t-tab-panel>
+
+      <t-tab-panel label="关注" value="follow">
+        <view class="discover-empty">
+          <view class="discover-empty__title">还没有关注的人</view>
+          <view class="discover-empty__desc">去推荐里看看吧</view>
+        </view>
+      </t-tab-panel>
+
+      <t-tab-panel label="附近" value="nearby">
+        <view class="discover-empty">
+          <view class="discover-empty__title">未开启位置权限</view>
+          <view class="discover-empty__desc">敬请期待</view>
+        </view>
+      </t-tab-panel>
+    </t-tabs>
+  </view>
+</view>

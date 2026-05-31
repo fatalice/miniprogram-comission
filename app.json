@@ -1,5 +1,12 @@
 {
-  "pages": ["pages/home/index", "pages/message/index", "pages/my/index"],
+  "pages": [
+    "pages/home/index",
+    "pages/detail/index",
+    "pages/message/index",
+    "pages/discover/index",
+    "pages/cart/index",
+    "pages/my/index"
+  ],
   "lazyCodeLoading": "requiredComponents",
   "usingComponents": {
     "t-toast": "tdesign-miniprogram/toast/toast"
@@ -58,6 +65,14 @@
       {
         "pagePath": "pages/home/index",
         "text": "首页"
+      },
+      {
+        "pagePath": "pages/cart/index",
+        "text": "购物车"
+      },
+      {
+        "pagePath": "pages/discover/index",
+        "text": "发现"
       },
       {
         "pagePath": "pages/message/index",
