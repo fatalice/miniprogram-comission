@@ -26,6 +26,7 @@ Page({
 
     this.setData({
       cardInfo: cardRes.data,
+      photographerCardInfo: [...cardRes.data].reverse(),
       focusCardInfo: cardRes.data.slice(0, 3),
       swiperList: swiperRes.data,
     });
