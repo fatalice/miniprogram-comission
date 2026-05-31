@@ -1,5 +1,6 @@
 {
   "pages": ["pages/home/index", "pages/message/index", "pages/my/index"],
+  "lazyCodeLoading": "requiredComponents",
   "usingComponents": {
     "t-toast": "tdesign-miniprogram/toast/toast"
   },

@@ -4,8 +4,9 @@ import Mock from './mock/index';
 import createBus from './utils/eventBus';
 import { connectSocket, fetchUnreadNum } from './mock/chat';
 
+// 异步注册 mock,避免启动时同步加载 305KB 的 mock.js 导致超时
 if (config.isMock) {
-  Mock();
+  setTimeout(() => Mock(), 0);
 }
 
 App({
