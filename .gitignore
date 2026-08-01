@@ -111,3 +111,19 @@ miniprogram_npm
 project.private.config.json
 
 .claude/
+
+# AI tool configs (never commit)
+.agents/
+.mcp.json
+CLAUDE.md
+AGENTS.md
+.cursorrules
+.cursor/
+.windsurfrules
+.codebuddy/
+.clinerules
+.aider*
+.gemini/
+.kiro/
+.trae/
+.qoder/
